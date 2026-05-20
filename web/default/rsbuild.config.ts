@@ -97,6 +97,16 @@ export default defineConfig(({ envMode }) => {
             autoCodeSplitting: isProd,
           }),
         ],
+        module: {
+          rules: [
+            // Allow `import md from './foo.md?raw'` to return the raw markdown
+            // string. Used by the in-app docs system in src/features/docs.
+            {
+              resourceQuery: /raw/,
+              type: 'asset/source',
+            },
+          ],
+        },
       },
     },
   }

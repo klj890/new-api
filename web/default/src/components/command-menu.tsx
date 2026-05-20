@@ -22,6 +22,7 @@ import { ArrowRight, ChevronRight, Laptop, Moon, Sun } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useSearch } from '@/context/search-provider'
 import { useTheme } from '@/context/theme-provider'
+import { useSidebarConfig } from '@/hooks/use-sidebar-config'
 import { useSidebarData } from '@/hooks/use-sidebar-data'
 import {
   Command,
@@ -45,7 +46,10 @@ export function CommandMenu() {
   const sidebarData = useSidebarData()
 
   // 根据当前路径从工作区注册表获取对应的侧边栏配置
-  const navGroups = getNavGroupsForPath(pathname, t) || sidebarData.navGroups
+  const rawNavGroups = getNavGroupsForPath(pathname, t) || sidebarData.navGroups
+  // 应用 sidebar admin / user 配置，让搜索结果与可见 sidebar 一致
+  // —— 隐藏的模块（redemption / subscription / models）不会被搜索出来
+  const navGroups = useSidebarConfig(rawNavGroups)
 
   const runCommand = React.useCallback(
     (command: () => unknown) => {

@@ -34,13 +34,18 @@ export const AI_APPLICATIONS = [
 ] as const
 
 // Hero section - AI Models (Right side)
+// 国产大模型优先展示，体现自主可控；国外模型作为兼容性证明少量保留
 export const AI_MODELS = [
   'Qwen.Color',
   'DeepSeek.Color',
   'Doubao.Color',
+  'Kimi.Color',
+  'Hunyuan.Color',
+  'ChatGLM.Color',
+  'Yi.Color',
+  'Baichuan.Color',
   'OpenAI',
   'Claude.Color',
-  'Gemini.Color',
 ] as const
 
 // Hero section - Gateway Features

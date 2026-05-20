@@ -17,8 +17,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
-import { Construction } from 'lucide-react'
+import { Boxes, Mail, Shield, Zap } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useSystemConfig } from '@/hooks/use-system-config'
 import { Markdown } from '@/components/ui/markdown'
 import { Skeleton } from '@/components/ui/skeleton'
 import { PublicLayout } from '@/components/layout'
@@ -39,85 +40,80 @@ function isLikelyHtml(value: string) {
 
 function EmptyAboutState() {
   const { t } = useTranslation()
+  const { systemName } = useSystemConfig()
   const currentYear = new Date().getFullYear()
+  const displayName = systemName || 'Rise Router'
+
+  const highlights = [
+    {
+      icon: Boxes,
+      title: t('Unified Gateway'),
+      desc: t(
+        'Aggregate 40+ AI providers including DeepSeek, Qwen, Doubao, Kimi and OpenAI / Claude / Gemini behind a single OpenAI-compatible API.'
+      ),
+    },
+    {
+      icon: Shield,
+      title: t('Enterprise-grade Control'),
+      desc: t(
+        'Per-team tokens, model groups, IP allowlists, quota & rate limits, and full audit logs for every request.'
+      ),
+    },
+    {
+      icon: Zap,
+      title: t('Self-Sovereign'),
+      desc: t(
+        'Self-host in minutes. Full code transparency, on-premise data, no third-party dependency.'
+      ),
+    },
+  ]
 
   return (
-    <div className='flex min-h-[60vh] items-center justify-center p-8'>
-      <div className='max-w-2xl space-y-6 text-center'>
-        <div className='flex justify-center'>
-          <Construction className='text-muted-foreground h-24 w-24' />
-        </div>
-        <div className='space-y-2'>
-          <h2 className='text-2xl font-bold'>{t('No About Content Set')}</h2>
-          <p className='text-muted-foreground'>
-            {t(
-              'The administrator has not configured any about content yet. You can set it in the settings page, supporting HTML or URL.'
-            )}
-          </p>
-        </div>
-        <div className='space-y-4 text-sm'>
-          <p>
-            {t('New API Project Repository:')}{' '}
-            <a
-              href='https://github.com/QuantumNous/new-api'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
+    <div className='mx-auto max-w-3xl px-6 py-16'>
+      <header className='mb-10 text-center'>
+        <h1 className='font-display text-4xl font-bold tracking-tight md:text-5xl'>
+          {displayName}
+        </h1>
+        <p className='text-muted-foreground mt-4 text-base leading-relaxed md:text-lg'>
+          {t(
+            'A unified AI API gateway built for enterprises — one key, every model, full control.'
+          )}
+        </p>
+      </header>
+
+      <div className='grid gap-4 sm:grid-cols-3'>
+        {highlights.map((item) => {
+          const Icon = item.icon
+          return (
+            <div
+              key={item.title}
+              className='border-border bg-card rounded-[10px] border p-5'
             >
-              {t('https://github.com/QuantumNous/new-api')}
-            </a>
-          </p>
-          <p className='text-muted-foreground'>
-            <a
-              href='https://github.com/QuantumNous/new-api'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('NewAPI')}
-            </a>{' '}
-            © {currentYear}{' '}
-            <a
-              href='https://github.com/QuantumNous'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('QuantumNous')}
-            </a>{' '}
-            {t('| Based on')}{' '}
-            <a
-              href='https://github.com/songquanpeng/one-api'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('One API')}
-            </a>{' '}
-            © 2023{' '}
-            <a
-              href='https://github.com/songquanpeng'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('JustSong')}
-            </a>
-          </p>
-          <p className='text-muted-foreground'>
-            {t('This project must be used in compliance with the')}{' '}
-            <a
-              href='https://github.com/QuantumNous/new-api/blob/main/LICENSE'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('AGPL v3.0 License')}
-            </a>
-            .
-          </p>
-        </div>
+              <div className='bg-accent text-accent-foreground mb-3 flex size-9 items-center justify-center rounded-md'>
+                <Icon className='size-5' />
+              </div>
+              <h3 className='text-foreground text-sm font-semibold'>
+                {item.title}
+              </h3>
+              <p className='text-muted-foreground mt-1.5 text-xs leading-relaxed'>
+                {item.desc}
+              </p>
+            </div>
+          )
+        })}
       </div>
+
+      <footer className='border-border/40 mt-10 flex flex-col items-center justify-between gap-2 border-t pt-6 text-xs sm:flex-row'>
+        <span className='text-muted-foreground'>
+          © {currentYear} {displayName}
+        </span>
+        <span className='text-muted-foreground inline-flex items-center gap-1.5'>
+          <Mail className='size-3.5' />
+          {t(
+            'Contact your administrator to customize this page (HTML / Markdown / URL supported).'
+          )}
+        </span>
+      </footer>
     </div>
   )
 }

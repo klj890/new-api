@@ -100,10 +100,8 @@ export function Playground() {
     sendChat(newMessages)
   }
 
-  const handleCopyMessage = (message: MessageType) => {
-    // Copy is handled in MessageActions component
-    // eslint-disable-next-line no-console
-    console.log('Message copied:', message.key)
+  const handleCopyMessage = (_message: MessageType) => {
+    // Copy is handled in MessageActions component — no-op tracker.
   }
 
   const handleRegenerateMessage = (message: MessageType) => {

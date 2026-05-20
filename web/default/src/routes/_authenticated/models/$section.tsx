@@ -18,13 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import z from 'zod'
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { useAuthStore } from '@/stores/auth-store'
-import { ROLE } from '@/lib/roles'
 import { Models } from '@/features/models'
-import {
-  MODELS_SECTION_IDS,
-  MODELS_DEFAULT_SECTION,
-} from '@/features/models/section-registry'
 
 const modelsSearchSchema = z.object({
   page: z.number().optional().catch(1),
@@ -40,22 +34,9 @@ const modelsSearchSchema = z.object({
 })
 
 export const Route = createFileRoute('/_authenticated/models/$section')({
-  beforeLoad: ({ params }) => {
-    const { auth } = useAuthStore.getState()
-
-    if (!auth.user || auth.user.role < ROLE.ADMIN) {
-      throw redirect({
-        to: '/403',
-      })
-    }
-
-    const validSections = MODELS_SECTION_IDS as unknown as string[]
-    if (!validSections.includes(params.section)) {
-      throw redirect({
-        to: '/models/$section',
-        params: { section: MODELS_DEFAULT_SECTION },
-      })
-    }
+  beforeLoad: () => {
+    // Hidden by frontend policy — redirect any direct URL access.
+    throw redirect({ to: '/dashboard', replace: true })
   },
   validateSearch: modelsSearchSchema,
   component: Models,

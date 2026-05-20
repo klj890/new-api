@@ -18,8 +18,6 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import z from 'zod'
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { useAuthStore } from '@/stores/auth-store'
-import { ROLE } from '@/lib/roles'
 import { Redemptions } from '@/features/redemption-codes'
 import { REDEMPTION_STATUS_VALUES } from '@/features/redemption-codes/constants'
 
@@ -32,13 +30,8 @@ const redemptionsSearchSchema = z.object({
 
 export const Route = createFileRoute('/_authenticated/redemption-codes/')({
   beforeLoad: () => {
-    const { auth } = useAuthStore.getState()
-
-    if (!auth.user || auth.user.role < ROLE.ADMIN) {
-      throw redirect({
-        to: '/403',
-      })
-    }
+    // Hidden by frontend policy — redirect any direct URL access.
+    throw redirect({ to: '/dashboard', replace: true })
   },
   validateSearch: redemptionsSearchSchema,
   component: Redemptions,

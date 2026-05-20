@@ -309,10 +309,15 @@ export function Wallet(props: WalletProps) {
                 />
               </div>
 
-              <SubscriptionPlansCard
-                topupInfo={topupInfo}
-                onAvailabilityChange={handleSubscriptionAvailabilityChange}
-              />
+              {/* Subscription plans card hidden by frontend policy.
+                  Keep the import as dead code so the feature is still
+                  shipped (re-enable by uncommenting). */}
+              {false && (
+                <SubscriptionPlansCard
+                  topupInfo={topupInfo}
+                  onAvailabilityChange={handleSubscriptionAvailabilityChange}
+                />
+              )}
             </div>
 
             <AffiliateRewardsCard

@@ -25,3 +25,10 @@ declare module '@visactor/react-vchart' {
 declare module '@visactor/vchart-semi-theme' {
   export const initVChartSemiTheme: (opts?: Record<string, unknown>) => void
 }
+
+// `?raw` suffix returns the file content as a UTF-8 string.
+// Handled by the Rspack `resourceQuery: /raw/ → asset/source` rule in rsbuild.config.ts.
+declare module '*?raw' {
+  const content: string
+  export default content
+}

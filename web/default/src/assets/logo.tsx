@@ -22,7 +22,7 @@ import { cn } from '@/lib/utils'
 export function Logo({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
-      id='newapi-logo'
+      id='rise-router-logo'
       viewBox='0 0 24 24'
       xmlns='http://www.w3.org/2000/svg'
       height='24'
@@ -35,8 +35,15 @@ export function Logo({ className, ...props }: SVGProps<SVGSVGElement>) {
       className={cn('size-6', className)}
       {...props}
     >
-      <title>New API</title>
-      <path d='M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3' />
+      <title>Rise Router</title>
+      {/* Three rise lines fanning up from a root router node */}
+      <path d='M12 18 L4 7 M12 18 L12 3.5 M12 18 L20 7' />
+      {/* Root node */}
+      <circle cx='12' cy='18.5' r='2.2' fill='currentColor' stroke='none' />
+      {/* Three endpoints */}
+      <circle cx='4' cy='7' r='1.8' fill='currentColor' stroke='none' />
+      <circle cx='12' cy='3.5' r='1.8' fill='currentColor' stroke='none' />
+      <circle cx='20' cy='7' r='1.8' fill='currentColor' stroke='none' />
     </svg>
   )
 }

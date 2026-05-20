@@ -22,15 +22,12 @@ import {
   Key,
   FileText,
   Wallet,
-  Box,
   Users,
-  Ticket,
   User,
   Command,
   Radio,
   FlaskConical,
   MessageSquare,
-  CreditCard,
   ListTodo,
   Settings,
 } from 'lucide-react'
@@ -126,24 +123,9 @@ export function useSidebarData(): SidebarData {
             icon: Radio,
           },
           {
-            title: t('Models'),
-            url: '/models/metadata',
-            icon: Box,
-          },
-          {
             title: t('Users'),
             url: '/users',
             icon: Users,
-          },
-          {
-            title: t('Redemption Codes'),
-            url: '/redemption-codes',
-            icon: Ticket,
-          },
-          {
-            title: t('Subscription Management'),
-            url: '/subscriptions',
-            icon: CreditCard,
           },
           {
             title: t('System Settings'),

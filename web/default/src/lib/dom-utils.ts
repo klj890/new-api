@@ -18,6 +18,10 @@ For commercial licensing, please contact support@quantumnous.com
 */
 export function applyFaviconToDom(url: string) {
   if (typeof document === 'undefined' || !url) return
+  // Skip when URL is the bundled default — index.html already declares
+  // <link rel="icon" href="/favicon.ico"> and replacing it would flash the
+  // browser's cached /logo.png during page boot.
+  if (url === '/logo.png' || url === '/favicon.ico') return
   try {
     const next = new URL(url, window.location.href).href
     const existing =

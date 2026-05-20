@@ -104,6 +104,16 @@ export function PublicHeader(props: PublicHeaderProps) {
   const displaySiteName = customSiteName || systemName
   const links = dynamicLinks.length > 0 ? dynamicLinks : navLinks
 
+  // When the header floats above the dark hero (home page, before scroll), flip
+  // nav text to a light palette so the contrast against #0f172a stays readable.
+  const onHeroDark = pathname === '/' && !scrolled
+  const navLinkIdle = onHeroDark
+    ? 'text-slate-300 hover:text-white'
+    : 'text-muted-foreground hover:text-foreground'
+  const navLinkActive = onHeroDark ? 'text-white' : 'text-foreground'
+  const navDividerClass = onHeroDark ? 'bg-white/20' : 'bg-border/40'
+  const navBrandTextClass = onHeroDark ? 'text-white' : ''
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     onScroll()
@@ -192,7 +202,7 @@ export function PublicHeader(props: PublicHeaderProps) {
             className={cn(
               'flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
               scrolled
-                ? 'bg-background/60 ring-border/50 h-12 rounded-2xl pr-1.5 pl-4 shadow-[0_2px_16px_-6px_rgba(0,0,0,0.08),0_0_0_0.5px_rgba(0,0,0,0.02)] ring-[0.5px] backdrop-blur-2xl dark:shadow-[0_2px_16px_-6px_rgba(0,0,0,0.4)]'
+                ? 'bg-background/95 ring-border/50 h-12 rounded-lg pr-1.5 pl-4 ring-[0.5px] shadow-sm backdrop-blur-md'
                 : 'h-16 px-2'
             )}
           >
@@ -215,13 +225,27 @@ export function PublicHeader(props: PublicHeaderProps) {
                   />
                 )}
               </div>
-              <span className='text-sm font-semibold tracking-tight'>
+              <span
+                className={cn(
+                  'text-sm font-semibold tracking-tight transition-colors',
+                  navBrandTextClass
+                )}
+              >
                 {loading ? <Skeleton className='h-4 w-16' /> : displaySiteName}
               </span>
             </Link>
 
             {/* Desktop nav */}
-            <div className='hidden items-center gap-0.5 sm:flex'>
+            <div
+              className={cn(
+                'hidden items-center gap-0.5 sm:flex',
+                // Ghost-variant Buttons (ThemeSwitch / LanguageSwitcher /
+                // NotificationButton) inherit text color from parent — flip
+                // to light when floating above the dark hero so the icons
+                // stay readable.
+                onHeroDark && 'text-slate-200'
+              )}
+            >
               {links.map((link, i) => {
                 const isActive = pathname === link.href
                 if (link.external) {
@@ -235,7 +259,8 @@ export function PublicHeader(props: PublicHeaderProps) {
                       tabIndex={link.disabled ? -1 : undefined}
                       onClick={(event) => handleNavLinkClick(event, link)}
                       className={cn(
-                        'text-muted-foreground hover:text-foreground rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-200',
+                        'rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-200',
+                        navLinkIdle,
                         link.disabled && 'pointer-events-none opacity-50'
                       )}
                     >
@@ -251,9 +276,7 @@ export function PublicHeader(props: PublicHeaderProps) {
                     onClick={(event) => handleNavLinkClick(event, link)}
                     className={cn(
                       'rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-200',
-                      isActive
-                        ? 'text-foreground'
-                        : 'text-muted-foreground hover:text-foreground',
+                      isActive ? navLinkActive : navLinkIdle,
                       link.disabled && 'pointer-events-none opacity-50'
                     )}
                   >
@@ -265,7 +288,9 @@ export function PublicHeader(props: PublicHeaderProps) {
               {(showLanguageSwitcher ||
                 showThemeSwitch ||
                 showNotifications) && (
-                <div className='bg-border/40 mx-2 h-4 w-px' />
+                <div
+                  className={cn('mx-2 h-4 w-px transition-colors', navDividerClass)}
+                />
               )}
 
               {showLanguageSwitcher && <LanguageSwitcher />}
@@ -279,7 +304,9 @@ export function PublicHeader(props: PublicHeaderProps) {
 
               {showAuthButtons && (
                 <>
-                  <div className='bg-border/40 mx-1 h-4 w-px' />
+                  <div
+                    className={cn('mx-1 h-4 w-px transition-colors', navDividerClass)}
+                  />
                   {loading ? (
                     <Skeleton className='h-8 w-20 rounded-lg' />
                   ) : isAuthenticated ? (
@@ -298,7 +325,12 @@ export function PublicHeader(props: PublicHeaderProps) {
             </div>
 
             {/* Mobile: compact actions + hamburger */}
-            <div className='flex items-center gap-2 sm:hidden'>
+            <div
+              className={cn(
+                'flex items-center gap-2 sm:hidden',
+                onHeroDark && 'text-slate-200'
+              )}
+            >
               {showThemeSwitch && <ThemeSwitch />}
               {showAuthButtons && !loading && isAuthenticated && (
                 <ProfileDropdown />

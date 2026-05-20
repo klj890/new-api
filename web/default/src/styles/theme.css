@@ -19,13 +19,27 @@ For commercial licensing, please contact support@quantumnous.com
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: 'Public Sans', sans-serif;
+  --font-sans:
+    'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-inter:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
-    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-manrope:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
-    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-outfit:
+    'Outfit Variable', 'Outfit', 'Inter Variable', system-ui, -apple-system,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-display:
+    'Outfit Variable', 'Outfit', 'Inter Variable', system-ui, -apple-system,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono:
+    'DM Mono', ui-monospace, SFMono-Regular, 'Menlo', 'Monaco', 'Consolas',
+    'Liberation Mono', 'Courier New', monospace;
+  --font-dm-mono:
+    'DM Mono', ui-monospace, SFMono-Regular, 'Menlo', 'Monaco', 'Consolas',
+    'Liberation Mono', 'Courier New', monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -77,95 +91,154 @@ For commercial licensing, please contact support@quantumnous.com
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  --radius: 0.5rem;
-  --app-header-height: 3rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.13 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.95 0 0);
-  --secondary-foreground: oklch(0.145 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.49 0 0);
-  --accent: oklch(0.95 0 0);
-  --accent-foreground: oklch(0.145 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.596 0.145 163.225);
-  --success-foreground: oklch(0.985 0 0);
-  --warning: oklch(0.681 0.162 75.834);
-  --warning-foreground: oklch(0.145 0 0);
-  --info: oklch(0.588 0.158 241.966);
-  --info-foreground: oklch(0.985 0 0);
-  --neutral: oklch(0.708 0 0);
-  --neutral-foreground: oklch(0.145 0 0);
-  --border: oklch(0.93 0 0);
-  --input: oklch(0.93 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.975 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.13 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.92 0 0);
-  --sidebar-accent-foreground: oklch(0.145 0 0);
-  --sidebar-border: oklch(0.93 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --skeleton-base: oklch(0.97 0 0);
-  --skeleton-highlight: oklch(0.985 0 0);
+/*
+  Light theme — theriseunion-inspired "engineer blue" palette
+  - Brand: #2b7fff (Rise blue)
+  - Neutrals: slate-50/100/200/700/900
+  - Almost no shadows; rely on bg contrast.
+*/
+/* Bump the html root font-size from the browser default 16px to 17.5px.
+ * Every `rem`-based value (Tailwind `text-sm`, `text-base`, `gap-*`, `p-*`,
+ * sizing utilities, etc.) inherits this scale automatically — no need to
+ * rewrite individual components.
+ * 17.5/16 = +9.4% globally. */
+html {
+  font-size: 17.5px;
 }
 
+:root {
+  /* Radius — 6px buttons / inputs, 10px cards (--radius-xl) */
+  --radius: 0.375rem; /* 6px */
+  --app-header-height: 3.5rem;
+
+  /* Surfaces — subtle background stratification for SaaS feel */
+  --background: #fafafa; /* app shell */
+  --foreground: #0f172a;
+  --card: #ffffff; /* card pops above background */
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  /* Brand */
+  --primary: #2b7fff;
+  --primary-foreground: #ffffff;
+
+  /* Secondary / muted / accent */
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f4f5f7; /* table stripe, soft fills */
+  --muted-foreground: #475569;
+  --accent: #eef4ff; /* hover light blue */
+  --accent-foreground: #1d4ed8;
+
+  /* Semantic */
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+  --warning: #f59e0b;
+  --warning-foreground: #0f172a;
+  --info: #2b7fff;
+  --info-foreground: #ffffff;
+  --neutral: #94a3b8;
+  --neutral-foreground: #0f172a;
+
+  /* Borders & focus rings — visible 1px borders replace ring tricks */
+  --border: #e4e7ec;
+  --input: #e4e7ec;
+  --ring: #2b7fff;
+
+  /* Elevation shadows — extremely subtle */
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+
+  /* Charts — engineer-blue family (Vercel/Linear-ish data palette) */
+  --chart-1: #2b7fff;
+  --chart-2: #599dff;
+  --chart-3: #8ebfff;
+  --chart-4: #06b6d4; /* cyan accent */
+  --chart-5: #8d54ff; /* violet accent */
+
+  /* Sidebar */
+  --sidebar: #f7f8fa;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #2b7fff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef4ff;
+  --sidebar-accent-foreground: #1d4ed8;
+  --sidebar-border: #e4e7ec;
+  --sidebar-ring: #2b7fff;
+
+  /* Skeleton */
+  --skeleton-base: #f1f5f9;
+  --skeleton-highlight: #ffffff;
+}
+
+/*
+  Dark theme — theriseunion deep-slate base + same brand blue
+  Section-level light/dark alternation is handled in component classes;
+  theme tokens only define the global chrome.
+*/
 .dark {
-  /* OpenAI-like dark mode: nearly black chrome, readable raised surfaces. */
-  --background: oklch(0.185 0 0);
-  --foreground: oklch(0.965 0 0);
-  --card: oklch(0.235 0 0);
-  --card-foreground: oklch(0.965 0 0);
-  --popover: oklch(0.255 0 0);
-  --popover-foreground: oklch(0.965 0 0);
-  --primary: oklch(0.965 0 0);
-  --primary-foreground: oklch(0.145 0 0);
-  --secondary: oklch(0.285 0 0);
-  --secondary-foreground: oklch(0.965 0 0);
-  --muted: oklch(0.255 0 0);
-  --muted-foreground: oklch(0.76 0 0);
-  --accent: oklch(0.325 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.696 0.17 162.48);
-  --success-foreground: oklch(0.145 0 0);
-  --warning: oklch(0.769 0.188 70.08);
-  --warning-foreground: oklch(0.145 0 0);
-  --info: oklch(0.68 0.17 237.323);
-  --info-foreground: oklch(0.145 0 0);
-  --neutral: oklch(0.76 0 0);
-  --neutral-foreground: oklch(0.145 0 0);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.68 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.115 0 0);
-  --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.965 0 0);
-  --sidebar-primary-foreground: oklch(0.145 0 0);
-  --sidebar-accent: oklch(0.31 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.68 0 0);
-  --skeleton-base: oklch(0.285 0 0);
-  --skeleton-highlight: oklch(0.39 0 0);
+  /* Surfaces — dark mode app shell slightly deeper than cards for layered feel */
+  --background: #0a0f1c;
+  --foreground: #f1f5f9;
+  --card: #111827; /* card brighter than shell — Linear/Vercel-style */
+  --card-foreground: #f1f5f9;
+  --popover: #111827;
+  --popover-foreground: #f1f5f9;
+
+  /* Brand (unchanged) */
+  --primary: #2b7fff;
+  --primary-foreground: #ffffff;
+
+  /* Secondary / muted / accent */
+  --secondary: #1e293b; /* slate-800 */
+  --secondary-foreground: #f1f5f9;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8; /* slate-400 */
+  --accent: rgba(43, 127, 255, 0.12);
+  --accent-foreground: #93c5fd; /* blue-300 */
+
+  /* Semantic */
+  --destructive: #f87171;
+  --destructive-foreground: #0f172a;
+  --success: #4ade80;
+  --success-foreground: #0f172a;
+  --warning: #fbbf24;
+  --warning-foreground: #0f172a;
+  --info: #2b7fff;
+  --info-foreground: #ffffff;
+  --neutral: #94a3b8;
+  --neutral-foreground: #0f172a;
+
+  /* Borders & focus rings */
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: #2b7fff;
+
+  /* Elevation shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+
+  /* Charts — engineer-blue family in dark mode */
+  --chart-1: #599dff;
+  --chart-2: #8ebfff;
+  --chart-3: #2b7fff;
+  --chart-4: #53eafd;
+  --chart-5: #a685ff;
+
+  /* Sidebar */
+  --sidebar: #0a0f1c;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #2b7fff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(43, 127, 255, 0.16);
+  --sidebar-accent-foreground: #93c5fd;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #2b7fff;
+
+  /* Skeleton */
+  --skeleton-base: #1e293b;
+  --skeleton-highlight: #334155;
 }

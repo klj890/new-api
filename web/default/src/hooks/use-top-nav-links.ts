@@ -85,10 +85,17 @@ export function useTopNavLinks(): TopNavLink[] {
     links.push({ title: t('Rankings'), href: '/rankings', requiresAuth })
   }
 
-  // Docs (supports external links)
+  // Docs — prefer the in-app /docs route. Treat the upstream new-api default
+  // (docs.newapi.pro) as "unset" so the bundled docs win unless an admin
+  // explicitly points docs_link at their own external knowledge base.
   if (modules?.docs !== false) {
-    if (docsLink) {
-      links.push({ title: t('Docs'), href: docsLink, external: true })
+    const trimmedDocsLink = docsLink?.trim() ?? ''
+    const isUpstreamDefault =
+      trimmedDocsLink === '' ||
+      trimmedDocsLink === '/docs' ||
+      /(^|\/\/)docs\.newapi\.pro(\/|$)/i.test(trimmedDocsLink)
+    if (!isUpstreamDefault) {
+      links.push({ title: t('Docs'), href: trimmedDocsLink, external: true })
     } else {
       links.push({ title: t('Docs'), href: '/docs' })
     }

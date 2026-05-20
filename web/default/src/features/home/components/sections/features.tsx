@@ -48,7 +48,7 @@ export function Features(_props: FeaturesProps) {
       icon: <Zap className='size-4 text-blue-400' />,
       visual: (
         <div className='mt-4 grid grid-cols-3 gap-2'>
-          {['OpenAI', 'Claude', 'Gemini', 'DeepSeek', 'Qwen', 'Llama'].map(
+          {['DeepSeek', 'Qwen', 'Doubao', 'Kimi', 'GLM', 'OpenAI'].map(
             (name) => (
               <div
                 key={name}
@@ -179,35 +179,35 @@ export function Features(_props: FeaturesProps) {
   ]
 
   return (
-    <section className='relative z-10 px-6 py-24 md:py-32'>
-      <div className='mx-auto max-w-6xl'>
-        <AnimateInView className='mb-16 max-w-lg'>
-          <p className='text-muted-foreground mb-3 text-xs font-medium tracking-widest uppercase'>
-            {t('Core Features')}
-          </p>
-          <h2 className='text-2xl leading-tight font-bold tracking-tight md:text-3xl'>
+    <section className='bg-section-white relative z-10 px-6 py-20 md:py-24'>
+      <div className='mx-auto max-w-7xl'>
+        <AnimateInView className='mb-16 max-w-2xl'>
+          <p className='engineer-bar mb-4'>{t('Core Features')}</p>
+          <h2 className='font-display text-3xl leading-[1.1] font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl'>
             {t('Built for developers,')}
             <br />
             {t('designed for scale')}
           </h2>
         </AnimateInView>
 
-        {/* Bento grid */}
-        <div className='border-border/40 bg-border/40 grid gap-px overflow-hidden rounded-xl border md:grid-cols-3'>
+        {/* Bento grid — no shadows, hover only bg-color */}
+        <div className='grid gap-4 md:grid-cols-3'>
           {features.map((f, i) => (
             <AnimateInView
               key={f.id}
               delay={i * 100}
               animation='scale-in'
-              className={`bg-background group hover:bg-muted/20 p-7 transition-colors duration-300 md:p-8 ${f.span}`}
+              className={`group rounded-xl border border-[#e2e8f0] bg-white p-8 transition-colors duration-200 hover:bg-[#eef5ff] dark:border-white/10 dark:bg-[#0b1220] dark:hover:bg-[rgba(43,127,255,0.06)] ${f.span}`}
             >
-              <div className='mb-3 flex items-center gap-3'>
-                <span className='border-border/40 bg-muted text-muted-foreground flex size-7 items-center justify-center rounded-md border text-[10px] font-semibold tabular-nums'>
+              <div className='mb-4 flex items-center gap-3'>
+                <span className='font-display text-2xl font-black text-[#2b7fff] tabular-nums'>
                   {f.num}
                 </span>
-                <h3 className='text-sm font-semibold'>{f.title}</h3>
+                <h3 className='text-base font-bold text-foreground'>
+                  {f.title}
+                </h3>
               </div>
-              <p className='text-muted-foreground text-sm leading-relaxed'>
+              <p className='text-sm leading-relaxed text-muted-foreground'>
                 {f.desc}
               </p>
               {f.visual}
@@ -216,19 +216,21 @@ export function Features(_props: FeaturesProps) {
         </div>
 
         {/* Additional features row */}
-        <div className='mt-12 grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12'>
+        <div className='mt-16 grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-8'>
           {additionalFeatures.map((f, i) => (
             <AnimateInView
               key={f.title}
               delay={i * 100}
               animation='fade-up'
-              className='flex flex-col items-center text-center'
+              className='flex flex-col items-start text-left'
             >
-              <div className='text-muted-foreground border-border/50 bg-muted/30 group-hover:text-foreground mb-3 flex size-12 items-center justify-center rounded-xl border transition-colors'>
+              <div className='mb-4 flex size-12 items-center justify-center rounded-lg border border-[#e2e8f0] bg-[#eef5ff] text-[#2b7fff] dark:border-white/10 dark:bg-[rgba(43,127,255,0.1)]'>
                 {f.icon}
               </div>
-              <h3 className='mb-1.5 text-sm font-semibold'>{f.title}</h3>
-              <p className='text-muted-foreground max-w-[200px] text-xs leading-relaxed'>
+              <h3 className='mb-2 text-base font-bold text-foreground'>
+                {f.title}
+              </h3>
+              <p className='text-sm leading-relaxed text-muted-foreground'>
                 {f.desc}
               </p>
             </AnimateInView>
